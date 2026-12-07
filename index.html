@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Demonstração do assistente · UNIP</title>
+  <style>
+    :root {
+      --azul: #1d1a8f;
+      --azul-escuro: #120f5e;
+      --amarelo: #ffc20e;
+      --cinza: #f3f4f8;
+      --texto: #1f2333;
+      --suave: #5b6075;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--texto); background: #fff; }
+    a { color: inherit; text-decoration: none; }
+    .faixa-demo {
+      background: var(--amarelo); color: #2b2100; text-align: center; font-size: 14px; font-weight: 600;
+      padding: 8px 16px;
+    }
+    .faixa-demo a { text-decoration: underline; }
+    .topo-fino { background: var(--azul-escuro); color: #cfd1f5; font-size: 13px; }
+    .topo-fino .linha { display: flex; justify-content: flex-end; gap: 22px; padding: 8px 0; }
+    .linha { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { background: var(--azul); color: #fff; position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    header .linha { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .marca { font-size: 34px; font-weight: 900; letter-spacing: 2px; }
+    .marca span { color: var(--amarelo); }
+    nav { display: flex; gap: 26px; font-size: 15px; font-weight: 600; }
+    nav a:hover { color: var(--amarelo); }
+    .botao { display: inline-block; background: var(--amarelo); color: var(--azul-escuro); font-weight: 800; border-radius: 999px; padding: 12px 26px; }
+    .botao.claro { background: transparent; color: #fff; border: 2px solid #fff; }
+    .heroi { background: linear-gradient(120deg, var(--azul) 0%, #3a2fd0 60%, #5546ff 100%); color: #fff; }
+    .heroi .linha { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: 72px 24px 88px; }
+    .selo { display: inline-block; background: rgba(255,255,255,.15); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+    .heroi h1 { font-size: 52px; line-height: 1.05; margin: 18px 0; }
+    .heroi h1 em { color: var(--amarelo); font-style: normal; }
+    .heroi p { font-size: 19px; color: #e1e2ff; max-width: 520px; }
+    .acoes { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .cartao-busca { background: #fff; color: var(--texto); border-radius: 18px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+    .cartao-busca h3 { margin: 0 0 16px; font-size: 20px; }
+    .cartao-busca label { display: block; font-size: 13px; color: var(--suave); margin: 12px 0 6px; }
+    .cartao-busca .campo { border: 1px solid #d7d9e3; border-radius: 10px; padding: 12px 14px; color: var(--suave); }
+    .cartao-busca .botao { width: 100%; text-align: center; margin-top: 18px; }
+    .cartao-busca small { display: block; color: var(--suave); margin-top: 10px; font-size: 12px; }
+    section { padding: 64px 0; }
+    section h2 { font-size: 32px; margin: 0 0 8px; color: var(--azul-escuro); }
+    section .sub { color: var(--suave); margin: 0 0 32px; }
+    .modalidades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .modalidade { border-radius: 16px; padding: 28px; background: var(--cinza); border-top: 5px solid var(--azul); }
+    .modalidade:nth-child(2) { border-top-color: var(--amarelo); }
+    .modalidade:nth-child(3) { border-top-color: #5546ff; }
+    .modalidade h3 { margin: 0 0 8px; font-size: 22px; }
+    .modalidade p { color: var(--suave); margin: 0 0 16px; }
+    .modalidade a { color: var(--azul); font-weight: 700; }
+    .cinza { background: var(--cinza); }
+    .cursos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .curso { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 2px 8px rgba(20,20,60,.06); }
+    .curso .area { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #5546ff; letter-spacing: .6px; }
+    .curso h4 { margin: 8px 0 6px; font-size: 18px; }
+    .curso p { margin: 0; color: var(--suave); font-size: 14px; }
+    .numeros { background: var(--azul-escuro); color: #fff; }
+    .numeros .linha { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+    .numeros b { display: block; font-size: 40px; color: var(--amarelo); }
+    .numeros span { color: #cfd1f5; }
+    .ingresso { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .forma { border: 1px solid #e3e5ee; border-radius: 14px; padding: 22px; }
+    .forma h4 { margin: 0 0 6px; color: var(--azul); }
+    .forma p { margin: 0; color: var(--suave); font-size: 14px; }
+    .chamada-assistente { background: linear-gradient(90deg, #fff7d6, #fff); border: 1px solid #ffe28a; border-radius: 18px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .chamada-assistente p { margin: 4px 0 0; color: var(--suave); }
+    footer { background: #0c0a40; color: #b9bbe0; font-size: 14px; padding: 48px 0 28px; }
+    footer .colunas { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
+    footer h5 { color: #fff; font-size: 15px; margin: 0 0 12px; }
+    footer a { display: block; margin: 6px 0; }
+    footer .aviso { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding-top: 18px; font-size: 12px; }
+    @media (max-width: 900px) {
+      nav, .topo-fino { display: none; }
+      .heroi .linha, .modalidades, .cursos, .numeros .linha, .ingresso, footer .colunas { grid-template-columns: 1fr; }
+      .heroi h1 { font-size: 38px; }
+      .chamada-assistente { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="faixa-demo">
+    Página de demonstração do assistente virtual. Não é o site oficial da UNIP:
+    <a href="https://www.unip.br" target="_blank" rel="noopener">acesse www.unip.br</a>.
+  </div>
+
+  <div class="topo-fino">
+    <div class="linha">
+      <a href="https://www.unip.br" target="_blank" rel="noopener">Área do aluno</a>
+      <a href="https://www.unip.br" target="_blank" rel="noopener">Biblioteca</a>
+      <a href="https://www.unip.br" target="_blank" rel="noopener">Ouvidoria</a>
+      <a href="https://www.unip.br" target="_blank" rel="noopener">Trabalhe conosco</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="linha">
+      <a class="marca" href="#">UN<span>I</span>P</a>
+      <nav>
+        <a href="#modalidades">Graduação</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#ingresso">Formas de ingresso</a>
+        <a href="https://www.unip.br" target="_blank" rel="noopener">Pós-graduação</a>
+        <a href="https://www.unip.br" target="_blank" rel="noopener">A universidade</a>
+      </nav>
+      <a class="botao" href="#ingresso">Inscreva-se</a>
+    </div>
+  </header>
+
+  <div class="heroi">
+    <div class="linha">
+      <div>
+        <span class="selo">VESTIBULAR 2027 · INSCRIÇÕES ABERTAS</span>
+        <h1>Seu futuro começa <em>aqui</em>.</h1>
+        <p>Graduação presencial, EAD e flex, em mais de 300 cursos. Tire suas dúvidas com o Lucas, nosso assistente
+          virtual, no canto da tela.</p>
+        <div class="acoes">
+          <a class="botao" href="#ingresso">Quero me inscrever</a>
+          <a class="botao claro" href="#cursos">Conhecer os cursos</a>
+        </div>
+      </div>
+      <div class="cartao-busca">
+        <h3>Encontre seu curso</h3>
+        <label>Curso</label>
+        <div class="campo">Ex.: Direito, Enfermagem, Administração</div>
+        <label>Modalidade</label>
+        <div class="campo">Presencial, EAD ou Flex</div>
+        <label>CEP</label>
+        <div class="campo">Para achar a unidade mais perto</div>
+        <a class="botao" href="#cursos">Buscar</a>
+        <small>Na demonstração, pergunte ao Lucas: ele busca o curso, a mensalidade e a unidade.</small>
+      </div>
+    </div>
+  </div>
+
+  <section id="modalidades">
+    <div class="linha">
+      <h2>Escolha como estudar</h2>
+      <p class="sub">Três modalidades, o mesmo diploma.</p>
+      <div class="modalidades">
+        <div class="modalidade">
+          <h3>Presencial</h3>
+          <p>Aulas no campus, com laboratórios, biblioteca e convivência com professores e colegas.</p>
+          <a href="#cursos">Ver cursos presenciais →</a>
+        </div>
+        <div class="modalidade">
+          <h3>EAD</h3>
+          <p>Estude de onde estiver, no seu ritmo, com provas e encontros no polo mais perto de você.</p>
+          <a href="#cursos">Ver cursos EAD →</a>
+        </div>
+        <div class="modalidade">
+          <h3>Flex</h3>
+          <p>O melhor dos dois: parte das aulas on-line e parte presencial, com mais flexibilidade de horário.</p>
+          <a href="#cursos">Ver cursos flex →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cursos" class="cinza">
+    <div class="linha">
+      <h2>Cursos mais procurados</h2>
+      <p class="sub">Quer saber valor, turno ou unidade? Pergunte ao Lucas.</p>
+      <div class="cursos">
+        <div class="curso"><span class="area">Humanas</span><h4>Direito</h4><p>Bacharelado · 10 semestres</p></div>
+        <div class="curso"><span class="area">Saúde</span><h4>Enfermagem</h4><p>Bacharelado · 10 semestres</p></div>
+        <div class="curso"><span class="area">Negócios</span><h4>Administração</h4><p>Bacharelado · 8 semestres</p></div>
+        <div class="curso"><span class="area">Saúde</span><h4>Psicologia</h4><p>Bacharelado · 10 semestres</p></div>
+        <div class="curso"><span class="area">Exatas</span><h4>Engenharia Civil</h4><p>Bacharelado · 10 semestres</p></div>
+        <div class="curso"><span class="area">Tecnologia</span><h4>Análise e Desenvolvimento de Sistemas</h4><p>Tecnólogo · 5 semestres</p></div>
+        <div class="curso"><span class="area">Negócios</span><h4>Ciências Contábeis</h4><p>Bacharelado · 8 semestres</p></div>
+        <div class="curso"><span class="area">Educação</span><h4>Pedagogia</h4><p>Licenciatura · 8 semestres</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="numeros">
+    <section>
+      <div class="linha">
+        <div><b>+300</b><span>cursos de graduação</span></div>
+        <div><b>3</b><span>modalidades de estudo</span></div>
+        <div><b>+50</b><span>anos de história</span></div>
+        <div><b>24h</b><span>assistente virtual</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="ingresso">
+    <div class="linha">
+      <h2>Formas de ingresso</h2>
+      <p class="sub">Escolha a que combina com você. O Lucas explica cada uma e encaminha sua inscrição.</p>
+      <div class="ingresso">
+        <div class="forma"><h4>Vestibular</h4><p>Prova on-line, com resultado rápido.</p></div>
+        <div class="forma"><h4>Enem</h4><p>Use sua nota do Enem para entrar.</p></div>
+        <div class="forma"><h4>Transferência</h4><p>Traga seu curso de outra instituição.</p></div>
+        <div class="forma"><h4>Segunda graduação</h4><p>Já tem diploma? Faça outro curso.</p></div>
+      </div>
+      <div style="height: 32px"></div>
+      <div class="chamada-assistente">
+        <div>
+          <strong>Ficou com dúvida? Fale com o Lucas.</strong>
+          <p>Ele responde sobre cursos, mensalidades, unidades, matrícula, boletos e notas.</p>
+        </div>
+        <span class="botao">Clique no Lucas, no canto da tela ↘</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="linha">
+      <div class="colunas">
+        <div>
+          <a class="marca" href="#" style="color:#fff">UN<span>I</span>P</a>
+          <p>Página de demonstração do assistente virtual.</p>
+        </div>
+        <div><h5>Graduação</h5><a href="#modalidades">Presencial</a><a href="#modalidades">EAD</a><a href="#modalidades">Flex</a></div>
+        <div><h5>Ingresso</h5><a href="#ingresso">Vestibular</a><a href="#ingresso">Enem</a><a href="#ingresso">Transferência</a></div>
+        <div><h5>Site oficial</h5><a href="https://www.unip.br" target="_blank" rel="noopener">www.unip.br</a></div>
+      </div>
+      <div class="aviso">
+        Demonstração. Não é o site oficial da UNIP e não recebe inscrições: a inscrição de verdade é em www.unip.br.
+      </div>
+    </div>
+  </footer>
+
+  <!-- O assistente. Troque o data-agente pelo identificador do Lucas, copiado do bloco "Código para o site" no console. -->
+  <script src="https://lycia.dev.plugins.techne.com.br/agente.js"
+          data-org="unip-demo"
+          data-agente="TROCAR-PELO-ID-DO-LUCAS"></script>
+</body>
+</html>
